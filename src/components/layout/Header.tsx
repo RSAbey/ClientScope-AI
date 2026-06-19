@@ -29,9 +29,11 @@ export function Header() {
           <Button variant="ghost" size="sm" className="hidden sm:inline-flex">
             Sign In
           </Button>
-          <Button variant="primary" size="sm">
-            Get Started
-          </Button>
+          <a href="#generator">
+            <Button variant="primary" size="sm">
+              Get Started
+            </Button>
+          </a>
         </div>
       </div>
     </header>

@@ -18,10 +18,23 @@ export interface Proposal {
   }[];
 }
 
+/** Structured proposal returned by the Gemini API route (Phase 2). */
+export interface GeminiProposal {
+  summary: string;
+  features: string[];
+  timeline: string;
+  cost: string;
+  stack: string;
+}
+
 export interface GenerateProposalRequest {
   requirements: string;
 }
 
 export interface GenerateProposalResponse {
-  proposal: Proposal;
+  proposal: GeminiProposal;
+}
+
+export interface GenerateProposalErrorResponse {
+  error: string;
 }

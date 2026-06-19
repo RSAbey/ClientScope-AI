@@ -11,6 +11,7 @@ export const siteConfig = {
 } as const;
 
 export const navLinks = [
+  { label: "Generator", href: "#generator" },
   { label: "Features", href: "#features" },
   { label: "How It Works", href: "#how-it-works" },
   { label: "Pricing", href: "#pricing" },
