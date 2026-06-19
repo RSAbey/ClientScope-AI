@@ -15,6 +15,15 @@ export const navLinks = [
   { label: "Features", href: "#features" },
   { label: "How It Works", href: "#how-it-works" },
   { label: "Pricing", href: "#pricing" },
+  { label: "About", href: "#about" },
+] as const;
+
+export const mobileNavLinks = [
+  { label: "Home", href: "/" },
+  { label: "Generator", href: "#generator" },
+  { label: "Features", href: "#features" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
 ] as const;
 
 export const targetUsers = [

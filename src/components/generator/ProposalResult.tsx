@@ -1,4 +1,11 @@
+"use client";
+
+import { DeveloperGuidelinesSection } from "@/components/generator/DeveloperGuidelinesSection";
+import { ProposalExportPanel } from "@/components/generator/ProposalExportPanel";
+import { WorkScheduleTable } from "@/components/generator/WorkScheduleTable";
 import { GlassCard } from "@/components/ui/GlassCard";
+import { generateDeveloperGuidelines } from "@/lib/developer-guidelines";
+import { generateWorkSchedule } from "@/lib/work-schedule";
 import { cn } from "@/lib/utils";
 import type { GeminiProposal } from "@/types/proposal";
 
@@ -12,6 +19,7 @@ type ProposalSection = {
 
 interface ProposalResultProps {
   proposal: GeminiProposal;
+  requirements?: string;
   className?: string;
 }
 
@@ -23,7 +31,14 @@ function SectionIcon({ icon }: { icon: string }) {
   );
 }
 
-export function ProposalResult({ proposal, className }: ProposalResultProps) {
+export function ProposalResult({
+  proposal,
+  requirements,
+  className,
+}: ProposalResultProps) {
+  const workSchedule = generateWorkSchedule(proposal);
+  const developerGuidelines = generateDeveloperGuidelines(proposal);
+
   const sections: ProposalSection[] = [
     {
       id: "summary",
@@ -90,8 +105,8 @@ export function ProposalResult({ proposal, className }: ProposalResultProps) {
 
   return (
     <div className={cn("space-y-4 sm:space-y-6", className)}>
-      <div className="flex items-center justify-between gap-4">
-        <div>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
           <h3 className="text-lg font-semibold text-white sm:text-xl">
             Your Proposal
           </h3>
@@ -99,9 +114,15 @@ export function ProposalResult({ proposal, className }: ProposalResultProps) {
             Review each section before sending to your client.
           </p>
         </div>
-        <span className="hidden rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300 sm:inline-flex">
-          Ready to review
-        </span>
+        <div className="flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:items-end">
+          <span className="inline-flex w-fit rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+            Ready to review
+          </span>
+          <ProposalExportPanel
+            proposal={proposal}
+            requirements={requirements ?? ""}
+          />
+        </div>
       </div>
 
       <div className="grid gap-4 sm:gap-6 lg:grid-cols-2">
@@ -121,6 +142,36 @@ export function ProposalResult({ proposal, className }: ProposalResultProps) {
           </GlassCard>
         ))}
       </div>
+
+      <GlassCard hover className="p-5 sm:p-6">
+        <div className="mb-4 flex items-center gap-3">
+          <SectionIcon icon="📊" />
+          <div>
+            <h4 className="text-base font-semibold text-white sm:text-lg">
+              Project Implementation Schedule
+            </h4>
+            <p className="mt-0.5 text-sm text-zinc-500">
+              Phased delivery plan with tasks, durations, and dependencies.
+            </p>
+          </div>
+        </div>
+        <WorkScheduleTable schedule={workSchedule} />
+      </GlassCard>
+
+      <GlassCard hover className="p-5 sm:p-6">
+        <div className="mb-6 flex items-center gap-3">
+          <SectionIcon icon="👨‍💻" />
+          <div>
+            <h4 className="text-base font-semibold text-white sm:text-lg">
+              Developer Guidelines
+            </h4>
+            <p className="mt-0.5 text-sm text-zinc-500">
+              Technical recommendations for the engineering team.
+            </p>
+          </div>
+        </div>
+        <DeveloperGuidelinesSection guidelines={developerGuidelines} />
+      </GlassCard>
     </div>
   );
 }

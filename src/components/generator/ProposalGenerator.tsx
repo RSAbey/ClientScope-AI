@@ -118,7 +118,7 @@ export function ProposalGenerator() {
           <Badge variant="accent" className="mb-4">
             AI Proposal Generator
           </Badge>
-          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="text-[1.65rem] leading-tight font-bold tracking-tight text-white min-[375px]:text-3xl sm:text-4xl">
             Paste Requirements, Get a{" "}
             <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">
               Complete Proposal
@@ -195,7 +195,10 @@ export function ProposalGenerator() {
 
           {proposal && !isLoading && (
             <div ref={resultRef}>
-              <ProposalResult proposal={proposal} />
+              <ProposalResult
+                proposal={proposal}
+                requirements={requirements.trim()}
+              />
             </div>
           )}
         </div>
