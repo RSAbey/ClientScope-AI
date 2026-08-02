@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import {
   DashboardPageHeader,
@@ -19,7 +20,15 @@ export default function BrowserSessionsPage() {
     <div className="mx-auto max-w-7xl space-y-6">
       <DashboardPageHeader
         title="Browser Sessions"
-        description="Architecture session slots. Future Playwright adapters attach through BrowserManager.registerAdapter()."
+        description="Playwright-backed sessions managed by Browser Manager. Use Browser Control for full navigation testing."
+        actions={
+          <Link
+            href="/app/engine/control"
+            className="inline-flex min-h-[40px] items-center rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 px-4 text-sm font-semibold text-white"
+          >
+            Browser Control
+          </Link>
+        }
       />
       <DashboardPanel>
         <h2 className="mb-4 text-sm font-semibold uppercase tracking-widest text-[var(--dash-muted)]">

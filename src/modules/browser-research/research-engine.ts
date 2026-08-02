@@ -1,4 +1,5 @@
-import { BrowserManager, NullBrowserAdapter } from "@/modules/browser-research/browser-manager";
+import { BrowserManager } from "@/modules/browser-research/browser-manager";
+import { PlaywrightAdapter } from "@/modules/browser-research/playwright-adapter";
 import { BrowserEventBus } from "@/modules/browser-research/events";
 import { BrowserQueue } from "@/modules/browser-research/queue";
 import { BrowserStateService } from "@/modules/browser-research/browser-state";
@@ -10,7 +11,8 @@ import { getBrowserStore } from "@/modules/browser-research/store";
 import type { ResearchEngineMetrics } from "@/types/browser-research";
 
 /**
- * Research Engine — top-level facade for Sprint 03 infrastructure.
+ * Research Engine — top-level facade.
+ * Sprint 05 registers PlaywrightAdapter for real browser control.
  */
 export class ResearchEngine {
   static browserManager = BrowserManager;
@@ -25,16 +27,15 @@ export class ResearchEngine {
 
   static bootstrap(): void {
     const store = getBrowserStore();
-    if (!store.registeredAdapter) {
-      BrowserManager.registerAdapter(new NullBrowserAdapter());
-    }
+    BrowserManager.registerAdapter(PlaywrightAdapter.getShared());
     if (store.engine.state === "stopped") {
       BrowserStateService.start();
     }
     BrowserEventBus.emit({
       type: "log.info",
       message:
-        "Research Engine bootstrapped (architecture only — no Playwright / no scraping).",
+        "Research Engine bootstrapped with PlaywrightAdapter (browser control only).",
+      payload: { adapter: "playwright-adapter" },
     });
   }
 

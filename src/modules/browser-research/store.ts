@@ -35,6 +35,8 @@ class BrowserResearchStore {
   };
   /** Registered adapter name only — no real automation in Sprint 03. */
   registeredAdapter: string | null = null;
+  /** When true, BrowserManager skips health gate (diagnostics only). */
+  healthGateBypass = false;
   defaultViewport = { ...DEFAULT_VIEWPORT };
 
   createId(prefix: string) {

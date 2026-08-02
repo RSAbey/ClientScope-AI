@@ -34,13 +34,16 @@ export default function AgentDashboardPage() {
     <div className="mx-auto max-w-7xl space-y-6">
       <DashboardPageHeader
         title="AI Agents"
-        description="Enterprise AI Agent Framework — configuration, memory, planning, execution, and observation. Architecture only: no Gemini, Playwright, or scraping."
+        description="Enterprise AI Agent Framework — configuration, memory, planning, execution, and observation. Working Research Agent lives under Research Agent."
         actions={<TickAgentButton label="Run Framework Tick" />}
       />
 
       <p className="text-xs text-[var(--dash-muted)]">
         Framework: {metrics.frameworkStatus} · Browser bridge available=
-        {String(metrics.browserBridgeAvailable)} (interface only)
+        {String(metrics.browserBridgeAvailable)} ·{" "}
+        <Link href="/app/agents/research" className="text-[var(--dash-accent)] hover:underline">
+          Open Research Agent (Sprint 06)
+        </Link>
       </p>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">

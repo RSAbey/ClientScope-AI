@@ -42,6 +42,7 @@ export const BROWSER_EVENT_TYPES = [
   "dispatcher.enqueued",
   "dispatcher.dispatched",
   "engine.state.changed",
+  "log.debug",
   "log.info",
   "log.warn",
   "log.error",
@@ -86,12 +87,36 @@ export const LOG_LEVELS = ["debug", "info", "warn", "error"] as const;
 export type LogLevel = (typeof LOG_LEVELS)[number];
 
 /** Future Playwright/automation adapters plug into this interface. */
+export interface BrowserAdapterStatus {
+  running: boolean;
+  browserConnected: boolean;
+  sessionCount: number;
+  adapterName: string;
+}
+
 export interface BrowserAdapterContract {
   readonly name: string;
   readonly ready: boolean;
+  /** Launch shared browser process (and optionally create a session). */
   launch(): Promise<{ sessionId: string }>;
-  navigate(sessionId: string, url: string): Promise<void>;
+  /** Close a session's page/context. */
   close(sessionId: string): Promise<void>;
+  /** Navigate session to URL. */
+  navigate(sessionId: string, url: string): Promise<void>;
+  /** Create an isolated page session bound to a known session id. */
+  createSession?(sessionId: string): Promise<void>;
+  /** Destroy session resources without necessarily closing the browser. */
+  destroySession?(sessionId: string): Promise<void>;
+  /** Close the entire browser process. */
+  closeBrowser?(): Promise<void>;
+  reload?(sessionId: string): Promise<void>;
+  goBack?(sessionId: string): Promise<void>;
+  goForward?(sessionId: string): Promise<void>;
+  getCurrentUrl?(sessionId: string): Promise<string>;
+  getPageTitle?(sessionId: string): Promise<string>;
+  screenshot?(sessionId: string): Promise<string>;
+  getHtml?(sessionId: string): Promise<string>;
+  getStatus?(): BrowserAdapterStatus;
 }
 
 export interface BrowserSession {
@@ -102,6 +127,12 @@ export interface BrowserSession {
   pipelineRunId: string | null;
   currentUrl: string | null;
   targetUrl: string | null;
+  pageTitle: string | null;
+  /** data:image/png;base64,... preview from last screenshot */
+  screenshotDataUrl: string | null;
+  /** Truncated HTML snapshot for inspection */
+  htmlPreview: string | null;
+  browserRunning: boolean;
   userAgent: string | null;
   viewport: { width: number; height: number };
   /** Adapter slot — null until a real browser adapter is registered. */
@@ -167,8 +198,8 @@ export interface NavigationResult {
   url: string;
   durationMs: number;
   error: string | null;
-  /** Architecture stub — no real page content. */
-  stub: true;
+  /** false when a real adapter performed navigation */
+  stub: boolean;
 }
 
 export interface PipelineStageResult {

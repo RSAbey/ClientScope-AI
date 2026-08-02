@@ -17,6 +17,8 @@ import {
   QueueList,
   SessionCards,
 } from "@/components/browser-research/Panels";
+import { PassFailBadge } from "@/components/browser-health/Panels";
+import { BrowserHealthDiagnostics } from "@/modules/browser-research/browser-health";
 import { ResearchEngine } from "@/modules/browser-research/research-engine";
 
 export const metadata: Metadata = { title: "Research Engine" };
@@ -28,6 +30,8 @@ export default function ResearchEngineDashboardPage() {
   const sessions = ResearchEngine.sessions.listSessions().slice(0, 3);
   const events = ResearchEngine.events.list(8);
   const queue = ResearchEngine.queue.list().slice(0, 8);
+  const healthy = BrowserHealthDiagnostics.isHealthy();
+  const health = BrowserHealthDiagnostics.getLastReport();
 
   const cards = [
     { label: "Engine State", value: metrics.engineState, icon: "engine" as const },
@@ -41,9 +45,33 @@ export default function ResearchEngineDashboardPage() {
     <div className="mx-auto max-w-7xl space-y-6">
       <DashboardPageHeader
         title="Research Engine"
-        description="Browser research infrastructure for ClientScope AI. Architecture only — no Playwright, scraping, or Google Maps in this sprint."
+        description="Browser research infrastructure for ClientScope AI. Pass Browser Health before using Control, Research Agent, or URL extraction."
         actions={<EngineControls state={engine.state} />}
       />
+
+      <DashboardPanel className="!p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-widest text-[var(--dash-muted)]">
+              Browser Health
+            </p>
+            <p className="mt-1 text-sm text-[var(--dash-text)]">
+              {health
+                ? `Last run ${new Date(health.ranAt).toLocaleString()}`
+                : "Not run yet — open Browser Health to unlock modules."}
+            </p>
+          </div>
+          <div className="flex items-center gap-3">
+            <PassFailBadge status={healthy ? "PASS" : "FAIL"} large />
+            <Link
+              href="/app/engine/health"
+              className="text-sm font-medium text-[var(--dash-accent)] hover:underline"
+            >
+              Open diagnostics
+            </Link>
+          </div>
+        </div>
+      </DashboardPanel>
 
       <div className="flex flex-wrap items-center gap-3">
         <EngineStateBadge state={engine.state} />

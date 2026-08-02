@@ -18,6 +18,7 @@ function revalidateEngine() {
     "/app/engine/logs",
     "/app/engine/errors",
     "/app/engine/pipeline",
+    "/app/engine/control",
   ].forEach((path) => revalidatePath(path));
 }
 
@@ -105,5 +106,73 @@ export async function runValidationAction(formData: FormData): Promise<void> {
 
 export async function clearBrowserLogsAction(): Promise<void> {
   ResearchEngine.events.clear();
+  revalidateEngine();
+}
+
+export async function openUrlAction(formData: FormData): Promise<void> {
+  ResearchEngine.bootstrap();
+  const parsed = navigationRequestSchema.safeParse({
+    sessionId: String(formData.get("sessionId") ?? ""),
+    url: String(formData.get("url") ?? ""),
+  });
+  if (!parsed.success) return;
+  await ResearchEngine.browserManager.openUrl(parsed.data.sessionId, parsed.data.url);
+  revalidateEngine();
+}
+
+export async function reloadSessionAction(formData: FormData): Promise<void> {
+  ResearchEngine.bootstrap();
+  await ResearchEngine.browserManager.reload(String(formData.get("sessionId") ?? ""));
+  revalidateEngine();
+}
+
+export async function goBackSessionAction(formData: FormData): Promise<void> {
+  ResearchEngine.bootstrap();
+  await ResearchEngine.browserManager.goBack(String(formData.get("sessionId") ?? ""));
+  revalidateEngine();
+}
+
+export async function goForwardSessionAction(formData: FormData): Promise<void> {
+  ResearchEngine.bootstrap();
+  await ResearchEngine.browserManager.goForward(String(formData.get("sessionId") ?? ""));
+  revalidateEngine();
+}
+
+export async function screenshotSessionAction(formData: FormData): Promise<void> {
+  ResearchEngine.bootstrap();
+  await ResearchEngine.browserManager.captureScreenshot(
+    String(formData.get("sessionId") ?? "")
+  );
+  revalidateEngine();
+}
+
+export async function captureHtmlSessionAction(formData: FormData): Promise<void> {
+  ResearchEngine.bootstrap();
+  await ResearchEngine.browserManager.captureHtml(String(formData.get("sessionId") ?? ""));
+  revalidateEngine();
+}
+
+export async function refreshSessionMetaAction(formData: FormData): Promise<void> {
+  ResearchEngine.bootstrap();
+  await ResearchEngine.browserManager.refreshPreview(
+    String(formData.get("sessionId") ?? "")
+  );
+  revalidateEngine();
+}
+
+export async function closeBrowserAction(): Promise<void> {
+  ResearchEngine.bootstrap();
+  await ResearchEngine.browserManager.closeBrowser();
+  revalidateEngine();
+}
+
+export async function launchBrowserControlAction(formData: FormData): Promise<void> {
+  ResearchEngine.bootstrap();
+  const url = String(formData.get("url") ?? "").trim() || "https://example.com";
+  const label = String(formData.get("label") ?? "").trim() || "Browser Control";
+  await ResearchEngine.browserManager.createSession({
+    label,
+    targetUrl: url,
+  });
   revalidateEngine();
 }

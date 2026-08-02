@@ -26,11 +26,18 @@ export const SalesAgentDefinition: AgentDefinition = {
 export const ResearchAgentDefinition: AgentDefinition = {
   kind: "research",
   describe: () =>
-    "Lead research agent. Integrates with Browser Capability Port via interfaces only.",
+    "Working Research Agent — plan, BrowserManager session, navigate, observe, extract HTML intelligence, validate, return JSON.",
   createConfiguration: () =>
     AgentRegistry.defaultConfiguration("research", {
-      description: "Research Agent for lead discovery workflows.",
-      capabilities: ["research-criteria", "browser-interface", "normalization"],
+      description:
+        "Sprint 06 Research Agent: browser intelligence via BrowserManager only (no Maps / CRM / proposals).",
+      capabilities: [
+        "research-planner",
+        "research-executor",
+        "browser-manager",
+        "html-extract",
+        "validate",
+      ],
       settings: {
         maxConcurrentTasks: 2,
         planningEnabled: true,

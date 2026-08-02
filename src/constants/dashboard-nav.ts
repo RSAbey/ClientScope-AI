@@ -56,6 +56,7 @@ export const dashboardNavGroups: DashboardNavGroup[] = [
     label: "AI Agents",
     items: [
       { href: "/app/agents", label: "Agent Dashboard", icon: "agent" },
+      { href: "/app/agents/research", label: "Research Agent", icon: "research" },
       { href: "/app/agents/running", label: "Running Agents", icon: "jobs" },
       { href: "/app/agents/completed", label: "Completed Tasks", icon: "history" },
       { href: "/app/agents/queued", label: "Queued Tasks", icon: "queue" },
@@ -84,9 +85,12 @@ export const dashboardNavGroups: DashboardNavGroup[] = [
     label: "Research Engine",
     items: [
       { href: "/app/engine", label: "Engine Dashboard", icon: "engine" },
+      { href: "/app/engine/health", label: "Browser Health", icon: "monitor" },
+      { href: "/app/engine/control", label: "Browser Control", icon: "monitor" },
       { href: "/app/engine/sessions", label: "Browser Sessions", icon: "monitor" },
       { href: "/app/engine/running", label: "Running Sessions", icon: "jobs" },
       { href: "/app/engine/pipeline", label: "Pipeline", icon: "pipeline" },
+      { href: "/app/engine/extraction", label: "Lead Extraction", icon: "leads" },
       { href: "/app/engine/logs", label: "Logs", icon: "logs" },
       { href: "/app/engine/errors", label: "Errors", icon: "errors" },
     ],
@@ -194,12 +198,22 @@ export const moduleMeta: Record<
   "/app/engine": {
     title: "Research Engine",
     description: "Browser research infrastructure dashboard — sessions, queue, and pipelines.",
-    status: "Sprint 03",
+    status: "Sprint 05",
+  },
+  "/app/engine/health": {
+    title: "Browser Health",
+    description: "Playwright diagnostics — install, Chromium, launch, screenshot, and HTML checks.",
+    status: "Runtime",
+  },
+  "/app/engine/control": {
+    title: "Browser Control",
+    description: "Playwright browser controls — launch, navigate, screenshot, and inspect any URL.",
+    status: "Sprint 05",
   },
   "/app/engine/sessions": {
     title: "Browser Sessions",
-    description: "Manage architecture browser sessions before automation adapters are plugged in.",
-    status: "Sprint 03",
+    description: "Manage Playwright browser sessions.",
+    status: "Sprint 05",
   },
   "/app/engine/running": {
     title: "Running Sessions",
@@ -210,6 +224,11 @@ export const moduleMeta: Record<
     title: "Research Pipeline",
     description: "Staged research and validation pipeline runs.",
     status: "Sprint 03",
+  },
+  "/app/engine/extraction": {
+    title: "Lead Extraction",
+    description: "Universal DOM lead extraction for any website — scoring, confidence, and JSON preview.",
+    status: "Sprint 07",
   },
   "/app/engine/logs": {
     title: "Browser Logs",
@@ -225,6 +244,11 @@ export const moduleMeta: Record<
     title: "AI Agents",
     description: "Enterprise AI Agent Framework — configuration, memory, planning, and execution stubs.",
     status: "Sprint 04",
+  },
+  "/app/agents/research": {
+    title: "Research Agent",
+    description: "Working AI Research Agent — BrowserManager-only page intelligence for any public URL.",
+    status: "Sprint 06",
   },
   "/app/agents/running": {
     title: "Running Agents",
