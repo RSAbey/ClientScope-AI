@@ -39,12 +39,30 @@ export type DashboardIconName =
   | "history"
   | "saved"
   | "sources"
-  | "spark";
+  | "spark"
+  | "engine"
+  | "pipeline"
+  | "logs"
+  | "errors"
+  | "memory"
+  | "metrics";
 
 export const dashboardNavGroups: DashboardNavGroup[] = [
   {
     label: "Overview",
     items: [{ href: "/app/dashboard", label: "Dashboard", icon: "dashboard" }],
+  },
+  {
+    label: "AI Agents",
+    items: [
+      { href: "/app/agents", label: "Agent Dashboard", icon: "agent" },
+      { href: "/app/agents/running", label: "Running Agents", icon: "jobs" },
+      { href: "/app/agents/completed", label: "Completed Tasks", icon: "history" },
+      { href: "/app/agents/queued", label: "Queued Tasks", icon: "queue" },
+      { href: "/app/agents/memory", label: "Memory", icon: "memory" },
+      { href: "/app/agents/logs", label: "Logs", icon: "logs" },
+      { href: "/app/agents/metrics", label: "Metrics", icon: "metrics" },
+    ],
   },
   {
     label: "Lead Intelligence",
@@ -60,6 +78,17 @@ export const dashboardNavGroups: DashboardNavGroup[] = [
         label: "AI Recommendations",
         icon: "spark",
       },
+    ],
+  },
+  {
+    label: "Research Engine",
+    items: [
+      { href: "/app/engine", label: "Engine Dashboard", icon: "engine" },
+      { href: "/app/engine/sessions", label: "Browser Sessions", icon: "monitor" },
+      { href: "/app/engine/running", label: "Running Sessions", icon: "jobs" },
+      { href: "/app/engine/pipeline", label: "Pipeline", icon: "pipeline" },
+      { href: "/app/engine/logs", label: "Logs", icon: "logs" },
+      { href: "/app/engine/errors", label: "Errors", icon: "errors" },
     ],
   },
   {
@@ -92,10 +121,9 @@ export const dashboardNavGroups: DashboardNavGroup[] = [
 ];
 
 export const dashboardQuickActions = [
+  { href: "/app/agents", label: "AI Agents" },
+  { href: "/app/engine", label: "Research Engine" },
   { href: "/app/research/jobs/new", label: "Create Research Job" },
-  { href: "/app/research/recommendations", label: "AI Recommendations" },
-  { href: "/app/crm/contacts", label: "New Contact" },
-  { href: "/app/crm/meetings", label: "Schedule Meeting" },
   { href: "/app/proposals", label: "Create Proposal" },
 ] as const;
 
@@ -162,6 +190,71 @@ export const moduleMeta: Record<
     title: "Research Settings",
     description: "Defaults for concurrency, priority, and source selection.",
     status: "Architecture",
+  },
+  "/app/engine": {
+    title: "Research Engine",
+    description: "Browser research infrastructure dashboard — sessions, queue, and pipelines.",
+    status: "Sprint 03",
+  },
+  "/app/engine/sessions": {
+    title: "Browser Sessions",
+    description: "Manage architecture browser sessions before automation adapters are plugged in.",
+    status: "Sprint 03",
+  },
+  "/app/engine/running": {
+    title: "Running Sessions",
+    description: "Active and navigating browser sessions.",
+    status: "Sprint 03",
+  },
+  "/app/engine/pipeline": {
+    title: "Research Pipeline",
+    description: "Staged research and validation pipeline runs.",
+    status: "Sprint 03",
+  },
+  "/app/engine/logs": {
+    title: "Browser Logs",
+    description: "Event bus stream for the Research Engine.",
+    status: "Sprint 03",
+  },
+  "/app/engine/errors": {
+    title: "Browser Errors",
+    description: "Failed navigations, sessions, and pipeline stages.",
+    status: "Sprint 03",
+  },
+  "/app/agents": {
+    title: "AI Agents",
+    description: "Enterprise AI Agent Framework — configuration, memory, planning, and execution stubs.",
+    status: "Sprint 04",
+  },
+  "/app/agents/running": {
+    title: "Running Agents",
+    description: "Agents currently planning, executing, or observing.",
+    status: "Sprint 04",
+  },
+  "/app/agents/completed": {
+    title: "Completed Tasks",
+    description: "Finished agent tasks across all registered agents.",
+    status: "Sprint 04",
+  },
+  "/app/agents/queued": {
+    title: "Queued Tasks",
+    description: "Pending work in the agent queue.",
+    status: "Sprint 04",
+  },
+  "/app/agents/memory": {
+    title: "Agent Memory",
+    description: "Short, working, long, and episodic memory entries.",
+    status: "Sprint 04",
+  },
+  "/app/agents/logs": {
+    title: "Agent Logs",
+    description: "Agent event bus stream.",
+    status: "Sprint 04",
+  },
+  "/app/agents/metrics": {
+    title: "Agent Metrics",
+    description: "Framework and per-agent operational metrics.",
+    status: "Sprint 04",
   },
   "/app/sales-agent": {
     title: "AI Sales Agent",

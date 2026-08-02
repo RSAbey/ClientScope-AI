@@ -88,7 +88,10 @@ export function AppSidebar() {
               <ul className="space-y-1">
                 {group.items.map((item) => {
                   const exactOnly =
-                    item.href === "/app/crm" || item.href === "/app/research";
+                    item.href === "/app/crm" ||
+                    item.href === "/app/research" ||
+                    item.href === "/app/engine" ||
+                    item.href === "/app/agents";
                   const active =
                     pathname === item.href ||
                     (!exactOnly && pathname.startsWith(`${item.href}/`));
