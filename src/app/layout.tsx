@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Geist_Mono } from "next/font/google";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import { PageProgressBar } from "@/components/common/PageProgressBar";
-import { ScrollToTop } from "@/components/common/ScrollToTop";
 import { SkipLink } from "@/components/common/SkipLink";
 import { UxProviders } from "@/components/providers/UxProviders";
 import { siteConfig } from "@/constants/site";
@@ -53,12 +50,7 @@ export default function RootLayout({
         <UxProviders>
           <SkipLink />
           <PageProgressBar />
-          <Header />
-          <main id="main-content" className="flex-1 scroll-mt-20" tabIndex={-1}>
-            {children}
-          </main>
-          <Footer />
-          <ScrollToTop />
+          {children}
         </UxProviders>
       </body>
     </html>

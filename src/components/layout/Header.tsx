@@ -28,14 +28,16 @@ export function Header() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <Button variant="ghost" size="sm" className="hidden sm:inline-flex">
-            Sign In
-          </Button>
-          <a href="#generator" className="hidden md:inline-flex">
-            <Button variant="primary" size="sm">
-              Get Started
+          <Link href="/login" className="hidden sm:inline-flex">
+            <Button variant="ghost" size="sm">
+              Sign In
             </Button>
-          </a>
+          </Link>
+          <Link href="/app/dashboard" className="hidden md:inline-flex">
+            <Button variant="primary" size="sm">
+              Dashboard
+            </Button>
+          </Link>
           <MobileNav />
         </div>
       </div>

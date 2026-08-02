@@ -24,6 +24,8 @@ export const mobileNavLinks = [
   { label: "Features", href: "#features" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
+  { label: "Sign In", href: "/login" },
+  { label: "Dashboard", href: "/app/dashboard" },
 ] as const;
 
 export const targetUsers = [
