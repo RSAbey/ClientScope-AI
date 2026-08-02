@@ -5,20 +5,20 @@ import {
   DashboardPageHeader,
   DashboardPanel,
 } from "@/components/app-shell/DashboardPanel";
-import { ResearchJobsTable } from "@/components/research/ResearchJobsTable";
-import { ResearchJobService } from "@/modules/research/services";
+import { ResearchJobsTable } from "@/components/lead-intelligence/Tables";
+import { ResearchJobService } from "@/modules/lead-intelligence/services";
 
 export const metadata: Metadata = { title: "Research Jobs" };
 export const dynamic = "force-dynamic";
 
-export default function ResearchJobsPage() {
-  const jobs = ResearchJobService.list();
+export default async function ResearchJobsPage() {
+  const jobs = await ResearchJobService.list();
 
   return (
     <div className="mx-auto max-w-7xl">
       <DashboardPageHeader
         title="Research Jobs"
-        description="All research jobs across pending, waiting, running, and completed states."
+        description="Create, edit, pause, resume, cancel, and delete discovery jobs."
         actions={
           <Link
             href="/app/research/jobs/new"

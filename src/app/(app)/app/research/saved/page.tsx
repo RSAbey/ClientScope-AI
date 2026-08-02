@@ -5,25 +5,26 @@ import {
   DashboardPageHeader,
   DashboardPanel,
 } from "@/components/app-shell/DashboardPanel";
-import { ResearchEmptyState } from "@/components/research/ResearchEmptyState";
+import { EmptyState } from "@/components/lead-intelligence/EmptyState";
 import {
   BUSINESS_SIZE_LABELS,
   RESEARCH_PRIORITY_LABELS,
   RESEARCH_SOURCE_LABELS,
-} from "@/constants/research";
-import { SavedSearchService } from "@/modules/research/services";
+} from "@/constants/lead-intelligence";
+import { deleteSavedSearchAction } from "@/modules/lead-intelligence/actions";
+import { SavedSearchService } from "@/modules/lead-intelligence/services";
 
 export const metadata: Metadata = { title: "Saved Searches" };
 export const dynamic = "force-dynamic";
 
-export default function SavedSearchesPage() {
-  const saved = SavedSearchService.list();
+export default async function SavedSearchesPage() {
+  const saved = await SavedSearchService.list();
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <DashboardPageHeader
         title="Saved Searches"
-        description="Reusable research criteria. Create a job with “Save this search” enabled to populate this list."
+        description="Reusable research criteria. Enable “Save this search” when creating a job."
         actions={
           <Link
             href="/app/research/jobs/new"
@@ -36,9 +37,9 @@ export default function SavedSearchesPage() {
 
       <DashboardPanel>
         {saved.length === 0 ? (
-          <ResearchEmptyState
+          <EmptyState
             title="No saved searches"
-            description="When creating a job, enable “Save this search for reuse” to store criteria here."
+            description="Save criteria from Create Job to reuse discovery profiles."
             actionHref="/app/research/jobs/new"
             actionLabel="Create Job"
           />
@@ -54,10 +55,15 @@ export default function SavedSearchesPage() {
                     <p className="font-semibold text-[var(--dash-text)]">{item.name}</p>
                     <p className="mt-1 text-sm text-[var(--dash-muted)]">
                       {item.criteria.industry} ·{" "}
-                      {item.criteria.province || item.criteria.location || "Any location"} ·{" "}
-                      {BUSINESS_SIZE_LABELS[item.criteria.businessSize]} ·{" "}
+                      {item.criteria.province || item.criteria.location || "Any location"}{" "}
+                      · {BUSINESS_SIZE_LABELS[item.criteria.businessSize]} ·{" "}
                       {RESEARCH_PRIORITY_LABELS[item.priority]}
                     </p>
+                    {item.criteria.keywords.length > 0 && (
+                      <p className="mt-1 text-xs text-[var(--dash-muted)]">
+                        Keywords: {item.criteria.keywords.join(", ")}
+                      </p>
+                    )}
                     <div className="mt-3 flex flex-wrap gap-2">
                       {item.criteria.sources.map((source) => (
                         <span
@@ -69,12 +75,23 @@ export default function SavedSearchesPage() {
                       ))}
                     </div>
                   </div>
-                  <Link
-                    href={`/app/research/jobs/new?from=${item.id}`}
-                    className="text-xs font-medium text-[var(--dash-accent)] hover:underline"
-                  >
-                    Use criteria
-                  </Link>
+                  <div className="flex flex-col items-end gap-2">
+                    <Link
+                      href={`/app/research/jobs/new?from=${item.id}`}
+                      className="text-xs font-medium text-[var(--dash-accent)] hover:underline"
+                    >
+                      Use criteria
+                    </Link>
+                    <form action={deleteSavedSearchAction}>
+                      <input type="hidden" name="id" value={item.id} />
+                      <button
+                        type="submit"
+                        className="text-xs text-[var(--dash-muted)] hover:text-rose-300"
+                      >
+                        Delete
+                      </button>
+                    </form>
+                  </div>
                 </div>
               </li>
             ))}

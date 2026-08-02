@@ -38,7 +38,8 @@ export type DashboardIconName =
   | "leads"
   | "history"
   | "saved"
-  | "sources";
+  | "sources"
+  | "spark";
 
 export const dashboardNavGroups: DashboardNavGroup[] = [
   {
@@ -46,18 +47,19 @@ export const dashboardNavGroups: DashboardNavGroup[] = [
     items: [{ href: "/app/dashboard", label: "Dashboard", icon: "dashboard" }],
   },
   {
-    label: "Research Center",
+    label: "Lead Intelligence",
     items: [
-      { href: "/app/research", label: "Research Dashboard", icon: "research" },
+      { href: "/app/research", label: "Lead Intelligence", icon: "research" },
       { href: "/app/research/jobs", label: "Research Jobs", icon: "jobs" },
-      { href: "/app/research/jobs/new", label: "Create Job", icon: "plus" },
-      { href: "/app/research/queue", label: "Research Queue", icon: "queue" },
-      { href: "/app/research/monitor", label: "Job Monitor", icon: "monitor" },
       { href: "/app/research/leads", label: "Lead Database", icon: "leads" },
+      { href: "/app/research/queue", label: "Research Queue", icon: "queue" },
       { href: "/app/research/history", label: "Research History", icon: "history" },
       { href: "/app/research/saved", label: "Saved Searches", icon: "saved" },
-      { href: "/app/research/sources", label: "Research Sources", icon: "sources" },
-      { href: "/app/research/settings", label: "Research Settings", icon: "settings" },
+      {
+        href: "/app/research/recommendations",
+        label: "AI Recommendations",
+        icon: "spark",
+      },
     ],
   },
   {
@@ -91,10 +93,10 @@ export const dashboardNavGroups: DashboardNavGroup[] = [
 
 export const dashboardQuickActions = [
   { href: "/app/research/jobs/new", label: "Create Research Job" },
+  { href: "/app/research/recommendations", label: "AI Recommendations" },
   { href: "/app/crm/contacts", label: "New Contact" },
   { href: "/app/crm/meetings", label: "Schedule Meeting" },
   { href: "/app/proposals", label: "Create Proposal" },
-  { href: "/app/email", label: "Compose Email" },
 ] as const;
 
 export const moduleMeta: Record<
@@ -107,24 +109,24 @@ export const moduleMeta: Record<
     status: "Foundation",
   },
   "/app/research": {
-    title: "Research Center",
-    description: "AI Sales Research System for discovering potential clients.",
-    status: "Architecture",
+    title: "Lead Intelligence Center",
+    description: "Discover, score, and prioritize potential clients for 360 Technologies.",
+    status: "Sprint 02",
   },
   "/app/research/jobs": {
     title: "Research Jobs",
-    description: "Manage research jobs across the discovery pipeline.",
-    status: "Architecture",
+    description: "Create, edit, pause, resume, cancel, and delete discovery jobs.",
+    status: "Sprint 02",
   },
   "/app/research/jobs/new": {
     title: "Create Job",
     description: "Define criteria and enqueue a new research job.",
-    status: "Architecture",
+    status: "Sprint 02",
   },
   "/app/research/queue": {
     title: "Research Queue",
-    description: "Priority queue of waiting and running research jobs.",
-    status: "Architecture",
+    description: "Priority queue of pending and running research jobs.",
+    status: "Sprint 02",
   },
   "/app/research/monitor": {
     title: "Job Monitor",
@@ -134,17 +136,22 @@ export const moduleMeta: Record<
   "/app/research/leads": {
     title: "Lead Database",
     description: "Companies collected by research jobs before CRM sync.",
-    status: "Architecture",
+    status: "Sprint 02",
   },
   "/app/research/history": {
     title: "Research History",
-    description: "Completed, cancelled, and failed research runs.",
-    status: "Architecture",
+    description: "Completed, running, and cancelled jobs with statistics.",
+    status: "Sprint 02",
   },
   "/app/research/saved": {
     title: "Saved Searches",
     description: "Reusable research criteria for repeat discovery runs.",
-    status: "Architecture",
+    status: "Sprint 02",
+  },
+  "/app/research/recommendations": {
+    title: "AI Recommendations",
+    description: "Prioritized solution recommendations with confidence and budget estimates.",
+    status: "Sprint 02",
   },
   "/app/research/sources": {
     title: "Research Sources",
